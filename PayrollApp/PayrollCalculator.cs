@@ -32,5 +32,12 @@ namespace PayrollApp
                 return 21;
             return 14;
         }
+
+        public static bool IsProbationPeriod(int months)
+        {
+            if (months < 0)
+                throw new ArgumentOutOfRangeException(nameof(months), "Количество месяцев не может быть отрицательным.");
+            return months < 3;
+        }
     }
 }
