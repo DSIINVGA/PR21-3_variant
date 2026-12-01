@@ -21,5 +21,16 @@ namespace PayrollApp
 
             return Math.Round(salary * bonusPercent / 100.0, 2);
         }
+
+        public static int GetVacationDays(int years)
+        {
+            if (years < 0)
+                throw new ArgumentOutOfRangeException(nameof(years), "Стаж не может быть отрицательным.");
+            if (years > 5)
+                return 28;
+            if (years > 1)   // намеренный дефект: для границы 1 год должно быть >=
+                return 21;
+            return 14;
+        }
     }
 }

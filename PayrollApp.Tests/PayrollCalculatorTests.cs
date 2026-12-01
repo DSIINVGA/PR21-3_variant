@@ -37,5 +37,23 @@ namespace PayrollApp.Tests
             Assert.ThrowsException<ArgumentOutOfRangeException>(
                 () => PayrollCalculator.CalculateBonus(50000.0, -5));
         }
+
+        [DataTestMethod]
+        [DataRow(0, 14)]
+        [DataRow(1, 21)]   // граничное значение
+        [DataRow(3, 21)]   // нормальный случай
+        [DataRow(5, 21)]   // граничное значение
+        [DataRow(6, 28)]   // граничное значение
+        public void GetVacationDays_ValidYears_ReturnsExpectedDays(int years, int expected)
+        {
+            Assert.AreEqual(expected, PayrollCalculator.GetVacationDays(years));
+        }
+
+        [TestMethod]
+        public void GetVacationDays_NegativeYears_ThrowsArgumentOutOfRangeException()
+        {
+            Assert.ThrowsException<ArgumentOutOfRangeException>(
+                () => PayrollCalculator.GetVacationDays(-1));
+        }
     }
 }
