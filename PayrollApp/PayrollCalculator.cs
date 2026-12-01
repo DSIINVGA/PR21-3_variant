@@ -21,5 +21,12 @@ namespace PayrollApp
 
             return Math.Round(salary * bonusPercent / 100.0, 2);
         }
+
+        public static bool IsProbationPeriod(int months)
+        {
+            if (months < 0)
+                throw new ArgumentOutOfRangeException(nameof(months), "Количество месяцев не может быть отрицательным.");
+            return months < 3;
+        }
     }
 }

@@ -37,5 +37,22 @@ namespace PayrollApp.Tests
             Assert.ThrowsException<ArgumentOutOfRangeException>(
                 () => PayrollCalculator.CalculateBonus(50000.0, -5));
         }
+
+        [DataTestMethod]
+        [DataRow(0, true)]
+        [DataRow(2, true)]
+        [DataRow(3, false)]
+        [DataRow(4, false)]
+        public void IsProbationPeriod_ValidMonths_ReturnsExpectedResult(int months, bool expected)
+        {
+            Assert.AreEqual(expected, PayrollCalculator.IsProbationPeriod(months));
+        }
+
+        [TestMethod]
+        public void IsProbationPeriod_NegativeMonths_ThrowsArgumentOutOfRangeException()
+        {
+            Assert.ThrowsException<ArgumentOutOfRangeException>(
+                () => PayrollCalculator.IsProbationPeriod(-1));
+        }
     }
 }
