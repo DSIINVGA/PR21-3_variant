@@ -28,7 +28,7 @@ namespace PayrollApp
                 throw new ArgumentOutOfRangeException(nameof(years), "Стаж не может быть отрицательным.");
             if (years > 5)
                 return 28;
-            if (years > 1)   // намеренный дефект: для границы 1 год должно быть >=
+            if (years >= 1)
                 return 21;
             return 14;
         }
