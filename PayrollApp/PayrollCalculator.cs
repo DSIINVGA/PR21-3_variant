@@ -22,6 +22,17 @@ namespace PayrollApp
             return Math.Round(salary * bonusPercent / 100.0, 2);
         }
 
+        public static int GetVacationDays(int years)
+        {
+            if (years < 0)
+                throw new ArgumentOutOfRangeException(nameof(years), "Стаж не может быть отрицательным.");
+            if (years > 5)
+                return 28;
+            if (years >= 1)
+                return 21;
+            return 14;
+        }
+
         public static bool IsProbationPeriod(int months)
         {
             if (months < 0)
